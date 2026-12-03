@@ -32,6 +32,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synapse_integration_runtime_azures : (
+        v.compute_type == null || (contains(["ComputeOptimized", "General", "MemoryOptimized"], v.compute_type))
+      )
+    ])
+    error_message = "must be one of: ComputeOptimized, General, MemoryOptimized"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_integration_runtime_azures : (
         v.core_count == null || (contains([8, 16, 32, 48, 80, 144, 272], v.core_count))
       )
     ])
@@ -45,6 +53,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
