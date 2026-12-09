@@ -10,6 +10,11 @@ Optional:
     - core_count
     - description
     - time_to_live_min
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -20,6 +25,12 @@ EOT
     core_count           = optional(number)
     description          = optional(string)
     time_to_live_min     = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
