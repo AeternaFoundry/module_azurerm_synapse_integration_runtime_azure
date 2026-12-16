@@ -43,10 +43,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synapse_integration_runtime_azures : (
+        (length(trimspace(v.location)) > 0) || (contains(["AutoResolve"], v.location))
+      )
+    ])
+    error_message = "any of: must not be empty; must be one of: \"AutoResolve\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.synapse_integration_runtime_azures : (
         v.compute_type == null || (contains(["ComputeOptimized", "General", "MemoryOptimized"], v.compute_type))
       )
     ])
-    error_message = "must be one of: ComputeOptimized, General, MemoryOptimized"
+    error_message = "must be one of: \"ComputeOptimized\", \"General\", \"MemoryOptimized\""
   }
   validation {
     condition = alltrue([
@@ -64,6 +72,6 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
